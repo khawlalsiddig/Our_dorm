@@ -1,7 +1,32 @@
 <!DOCTYPE html>
-   <html>
-     <head><title>Our Dorm</title></head>
-     <body>
-       <h1>A little digital home for our dorm community</h1>
-     </body>
-   </html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Dorm</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>A little digital home for our dorm community</h1>
+      <p class="dorm-name">Our Dorm</p>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <p class="hint">Drag the furniture to rearrange it. Click the fridge or the air fryer to take a look.</p>
+        <button id="reset-layout" class="reset-button" type="button">Reset furniture</button>
+      </div>
+      <svg id="room" class="room" role="group" aria-label="Isometric view of an apartment living room"></svg>
+    </main>
+
+    <div id="panel" class="panel" role="dialog" aria-labelledby="panel-title" hidden>
+      <h2 id="panel-title">Fridge</h2>
+      <p id="panel-body"></p>
+      <button id="panel-close" type="button">Close</button>
+    </div>
+
+    <script src="room.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

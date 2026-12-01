@@ -1,0 +1,170 @@
+:root {
+  --bg: #f6efe4;
+  --bg-light: #fbf7f0;
+  --ink: #3b2c22;
+  --muted: #7d6a5c;
+  --baby-blue: #a8d2f0;
+  --navy: #1e3566;
+  --card: #fffaf3;
+  --card-border: #efe2cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 30% 0%, var(--bg-light), var(--bg) 60%);
+}
+
+.site-header {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+.dorm-name {
+  display: inline-block;
+  margin: 0.6rem 0 0;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: var(--baby-blue);
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.reset-button {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #fff;
+}
+
+.room {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 170px);
+  user-select: none;
+}
+
+/* Furniture you can drag around */
+.movable {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.movable:focus-visible {
+  filter: drop-shadow(0 0 4px #7fb6e6) drop-shadow(0 0 2px #4f8fd0);
+}
+
+.movable.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 8px 6px rgba(60, 40, 30, 0.3));
+}
+
+/* Things in the room you can click */
+.clickable {
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.15s;
+}
+
+.clickable:hover,
+.clickable:focus-visible {
+  filter: drop-shadow(0 0 5px #ffd37a) drop-shadow(0 0 2px #ffb547);
+}
+
+/* The panel that opens when you click something */
+.panel {
+  position: fixed;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  width: min(320px, calc(100vw - 2rem));
+  padding: 1.25rem 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(59, 44, 34, 0.18);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.panel p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.panel button {
+  padding: 0.5rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel button:hover {
+  background: #2b4a85;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    top: auto;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    transform: none;
+  }
+}
